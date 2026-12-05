@@ -117,6 +117,8 @@
             Address: "{{ ansible_inventory_ip }}/{{ ip4_cidr }}"
             Gateway: "{{ ip4_gw }}"
             DNS: "{{ nameserver1 }} {{ nameserver2 }}"
+            IPv6AcceptRA: 'no'
+            IPv6LinkLocalAddressGenerationMode: none
       when: "'dns' not in group_names"
 
     - name: Make sure networkd is enabled and running
